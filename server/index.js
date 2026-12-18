@@ -24,4 +24,13 @@ app.use(express.static(path.join(ENV.root, 'public'), { extensions: ['html'], se
 app.get(/^\/(?!api|socket\.io).*/, (_req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(ENV.root, 'public', 'index.html')));
 
 server.listen(ENV.port, () => console.log(`TOMBOLA in ascolto su http://localhost:${ENV.port}`));
+
+// Sul piano gratuito Render spegne il server dopo 15 minuti senza visite (e a volte non lo riaccende più,
+// oltre a perdere il database). Il server visita se stesso ogni 10 minuti, così resta sempre acceso.
+const selfUrl = process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL;
+if (selfUrl && process.env.KEEP_ALIVE !== '0') {
+  const ping = () => fetch(selfUrl.replace(/\/$/, '') + '/api/config', { signal: AbortSignal.timeout(30000) }).catch(() => {});
+  setInterval(ping, 10 * 60_000).unref();
+  setTimeout(ping, 60_000).unref();
+}
 export { app, server, io, manager };
