@@ -1,0 +1,37 @@
+{
+  "drawIntervalMs": 7000,
+  "startCountdownMs": 4000,
+  "minPlayers": 2,
+  "maxPlayers": 90,
+  "minCardsPerPlayer": 1,
+  "maxCardsPerPlayer": 6,
+  "rewards": {
+    "ambo": {
+      "coins": 40,
+      "gems": 0
+    },
+    "terno": {
+      "coins": 80,
+      "gems": 2
+    },
+    "quaterna": {
+      "coins": 120,
+      "gems": 5
+    },
+    "cinquina": {
+      "coins": 200,
+      "gems": 10
+    },
+    "tombola": {
+      "coins": 500,
+      "gems": 25
+    }
+  },
+  "bots": {
+    "markDelayMinMs": 3000,
+    "markDelayMaxMs": 5200
+  },
+  "lobbyDisconnectGraceMs": 30000,
+  "emptyRoomTtlMs": 120000,
+  "finishedRoomTtlMs": 300000
+}

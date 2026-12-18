@@ -1,0 +1,29 @@
+/* Skin delle cartelle: cambiano SOLO cornice, sfondo delle caselle vuote e decorazioni.
+   Le caselle con i numeri restano sempre chiare (--paper) e il testo sempre scuro e leggibile. */
+.skin-classica { --frame: #c8102e; --frame-2: #7a0a1c; --empty: #f0e2c0; --accent: #f4c542; }
+.skin-natale { --frame: #1f7a3f; --frame-2: #0e3d1f; --empty: #c8102e; --accent: #f4c542;
+  --pattern: radial-gradient(circle at 50% 50%, rgba(255,255,255,.5) 0 2px, transparent 3px); }
+.skin-natale::before { content: ''; position: absolute; top: -8px; left: 14px; right: 14px; height: 14px; border-radius: 8px;
+  background: repeating-linear-gradient(90deg, #f4c542 0 10px, #c8102e 10px 20px, #fff 20px 30px); box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.skin-inverno { --frame: #6fb6e0; --frame-2: #2a5f8a; --empty: #dff1fb; --accent: #ffffff;
+  --pattern: radial-gradient(circle, #9fd0ee 1.5px, transparent 2px); }
+.skin-inverno::after { content: '❄  ❄  ❄'; position: absolute; right: 14px; bottom: -14px; color: #fff; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.skin-pasqua { --frame: #f49ac1; --frame-2: #b0507d; --empty: #fff4b8; --accent: #fffbe6;
+  --pattern: radial-gradient(ellipse 4px 5px at 50% 50%, #8fd3f4 98%, transparent); }
+.skin-halloween { --frame: #f07a1a; --frame-2: #3b1d05; --empty: #3a2a4a; --accent: #ffd38a;
+  --pattern: radial-gradient(circle at 30% 30%, #f07a1a 2px, transparent 3px); }
+.skin-estate { --frame: #ffc83d; --frame-2: #e0452c; --empty: #7fd6e8; --accent: #fff;
+  --pattern: repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0 2px, transparent 2px 6px); }
+.skin-golfo { --frame: #2f7fd8; --frame-2: #0e2f5c; --empty: #f2f6fb; --accent: #ffd93b;
+  --pattern: radial-gradient(circle at 50% 100%, #9cc6f0 3px, transparent 4px); }
+.skin-golfo::before { content: ''; position: absolute; right: 20px; top: -16px; width: 60px; height: 22px;
+  background: linear-gradient(135deg, transparent 45%, #6b5a4e 46%) left/50% 100% no-repeat, linear-gradient(225deg, transparent 45%, #6b5a4e 46%) right/50% 100% no-repeat; }
+.skin-oro { --frame: #f4c542; --frame-2: #8a5d00; --empty: #3b2400; --accent: #3b2400;
+  --pattern: linear-gradient(45deg, rgba(244,197,66,.35) 25%, transparent 25% 75%, rgba(244,197,66,.35) 75%); }
+.skin-oro { box-shadow: 0 8px 0 rgba(0,0,0,.3), 0 0 30px rgba(244,197,66,.45); }
+.skin-oro .c-head { text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.skin-carnevale { --frame: #9b4fd8; --frame-2: #3d1a6b; --empty: #ffe08a; --accent: #fff;
+  --pattern: conic-gradient(#e23347 25%, #2e9a5f 0 50%, #2f7fd8 0 75%, #f4c542 0); }
+.skin-notte { --frame: #1b2550; --frame-2: #0a0f26; --empty: #223066; --accent: #ffe08a;
+  --pattern: radial-gradient(circle at 30% 40%, #ffe08a 1px, transparent 1.5px), radial-gradient(circle at 70% 70%, #fff 1px, transparent 1.5px); }
+.skin-notte::before { content: ''; position: absolute; right: 16px; top: -12px; width: 24px; height: 24px; border-radius: 50%; box-shadow: -6px 4px 0 0 #ffe08a; }

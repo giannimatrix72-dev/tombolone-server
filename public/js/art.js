@@ -1,0 +1,29 @@
+// Piccole illustrazioni SVG originali usate nell'interfaccia.
+export const COIN = `<svg class="cur" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f4c542" stroke="#a8730a" stroke-width="2.5"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#a8730a" stroke-width="1.5" opacity=".7"/><text x="16" y="21.5" text-anchor="middle" font-family="Lilita One" font-size="14" fill="#8a5d00">T</text><ellipse cx="11" cy="9" rx="4" ry="2" fill="#fff" opacity=".6"/></svg>`;
+export const GEM = `<svg class="cur" viewBox="0 0 32 32"><path d="M8 5h16l6 8-14 16L2 13z" fill="#2fd6a0" stroke="#0b7a57" stroke-width="2" stroke-linejoin="round"/><path d="M2 13h28M8 5l4 8 4-8 4 8 4-8M12 13l4 16 4-16" stroke="#0b7a57" stroke-width="1.3" fill="none"/><path d="M9 7l3 5H5z" fill="#fff" opacity=".6"/></svg>`;
+
+export const TILE = {
+  shop: `<svg viewBox="0 0 48 48"><path d="M6 18 L10 8 H38 L42 18Z" fill="#c8102e" stroke="#fff" stroke-width="2"/><path d="M6 18 q4 5 9 0 q4 5 9 0 q4 5 9 0 q4 5 9 0" fill="#fff" stroke="#fff" stroke-width="2"/><rect x="9" y="22" width="30" height="20" rx="2" fill="#fff3d6"/><rect x="20" y="28" width="9" height="14" fill="#1f6b4a"/></svg>`,
+  inventory: `<svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="28" rx="5" fill="#a8622c" stroke="#fff3d6" stroke-width="2"/><path d="M6 24h36" stroke="#5e3112" stroke-width="3"/><rect x="20" y="20" width="8" height="8" rx="2" fill="#f4c542"/><path d="M16 14 v-4 h16 v4" stroke="#fff3d6" stroke-width="3" fill="none"/></svg>`,
+  profile: `<svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9" fill="#fff3d6"/><path d="M8 42 q16 -22 32 0Z" fill="#fff3d6"/><circle cx="36" cy="10" r="5" fill="#f4c542"/></svg>`,
+  settings: `<svg viewBox="0 0 48 48"><g fill="#fff3d6"><circle cx="24" cy="24" r="11"/>${Array.from({ length: 8 }, (_, i) => `<rect x="21" y="3" width="6" height="10" rx="2" transform="rotate(${i * 45} 24 24)"/>`).join('')}</g><circle cx="24" cy="24" r="5" fill="#1f6b4a"/></svg>`,
+  back: `<svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 4 L7 12 L15 20" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  apple: `<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>`,
+  google: `<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2c-.3 1.4-1.1 2.6-2.3 3.4v2.8h3.7c2.2-2 3.4-5 3.4-8.3z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.8c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v2.9c1.9 3.8 5.8 6.3 10.2 6.3z"/><path fill="#FBBC05" d="M5.6 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.8H1.8C1 8.4.5 10.1.5 12s.5 3.6 1.3 5.2l3.8-2.9z"/><path fill="#EA4335" d="M12 5c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.5 15.1.5 12 .5 7.6.5 3.7 3 1.8 6.8l3.8 2.9C6.5 7 9 5 12 5z"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" width="24" height="24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#fff"/><path d="M3 7l9 6 9-6" stroke="#1f6b4a" stroke-width="2" fill="none"/></svg>`,
+};
+
+export const MODE_ART = {
+  online: `<svg class="art" viewBox="0 0 150 150"><circle cx="80" cy="70" r="50" fill="#6fb6e0" stroke="#fff" stroke-width="4"/><path d="M30 70h100M80 20v100M44 40q36 14 72 0M44 100q36 -14 72 0M80 20q-30 50 0 100M80 20q30 50 0 100" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+    <g><circle cx="30" cy="38" r="15" fill="#fff8e7" stroke="#c8102e" stroke-width="4"/><text x="30" y="44" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#0f3d2e">12</text></g>
+    <g><circle cx="126" cy="112" r="15" fill="#fff8e7" stroke="#1f7a3f" stroke-width="4"/><text x="126" y="118" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#0f3d2e">48</text></g></svg>`,
+  local: `<svg class="art" viewBox="0 0 150 150"><path d="M30 70 L80 30 L130 70 V130 H30Z" fill="#fff3d6" stroke="#fff" stroke-width="4"/><path d="M22 74 L80 26 L138 74" stroke="#c8102e" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <rect x="66" y="94" width="28" height="36" rx="4" fill="#1f6b4a"/><rect x="40" y="82" width="18" height="18" rx="3" fill="#6fb6e0"/><rect x="102" y="82" width="18" height="18" rx="3" fill="#f4c542"/><circle cx="88" cy="113" r="2.5" fill="#f4c542"/></svg>`,
+  bots: `<svg class="art" viewBox="0 0 150 150"><line x1="80" y1="30" x2="80" y2="12" stroke="#fff" stroke-width="5"/><circle cx="80" cy="10" r="7" fill="#f4c542"/>
+    <circle cx="80" cy="80" r="50" fill="#fff8e7" stroke="#fff" stroke-width="4"/><circle cx="80" cy="80" r="50" fill="none" stroke="#7a0a1c" stroke-width="3" stroke-dasharray="8 6" opacity=".4"/>
+    <rect x="48" y="62" width="64" height="26" rx="13" fill="#0f3d2e"/><circle cx="64" cy="75" r="7" fill="#7fe0a8"/><circle cx="96" cy="75" r="7" fill="#7fe0a8"/><path d="M62 104 q18 10 36 0" stroke="#c8102e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="22" y="70" width="10" height="22" rx="5" fill="#fff"/><rect x="128" y="70" width="10" height="22" rx="5" fill="#fff"/></svg>`,
+  code: `<svg class="art" viewBox="0 0 150 150"><g transform="rotate(-12 80 80)"><rect x="20" y="44" width="120" height="70" rx="12" fill="#fff8e7" stroke="#fff" stroke-width="4"/>
+    <circle cx="20" cy="79" r="10" fill="#b37a00"/><circle cx="140" cy="79" r="10" fill="#b37a00"/><path d="M44 50 v58" stroke="#c9b48f" stroke-width="3" stroke-dasharray="5 5"/>
+    <text x="92" y="90" text-anchor="middle" font-family="Lilita One" font-size="28" fill="#c8102e" letter-spacing="3">7K2Q</text></g></svg>`,
+};
