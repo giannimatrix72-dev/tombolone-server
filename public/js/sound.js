@@ -1,5 +1,7 @@
 // Effetti sonori sintetizzati con Web Audio (nessun file esterno): legno, campanelle, mandolino.
 let ctx = null, master = null;
+// quando si esce dal gioco (schermata Home, altra app, telefono bloccato) l'audio si ferma del tutto
+let away = typeof document !== 'undefined' && document.hidden;
 const state = { enabled: true, volume: 0.7, music: true };
 
 function ac() {
@@ -11,7 +13,7 @@ function ac() {
     master.gain.value = state.volume;
     master.connect(ctx.destination);
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  if (ctx.state === 'suspended' && !away) ctx.resume();
   return ctx;
 }
 export function configureSound({ enabled, volume, sound, music }) {
@@ -141,7 +143,7 @@ function roomReverb() {
 }
 
 function updateMusic() {
-  const should = state.music && music.wanted && ctx && ctx.state === 'running';
+  const should = !away && state.music && music.wanted && ctx && ctx.state === 'running';
   if (should && !music.playing) {
     music.playing = true;
     const now = ctx.currentTime;
@@ -162,7 +164,7 @@ function updateMusic() {
       setTimeout(() => { g.disconnect(); nodes.forEach((n) => n.disconnect()); }, 4000);
     }
     music.out = null; music.nodes = [];
-  } else if (!should && ctx && ctx.state === 'suspended' && music.wanted && state.music) {
+  } else if (!should && !away && ctx && ctx.state === 'suspended' && music.wanted && state.music) {
     ctx.resume().then(updateMusic).catch(() => {});
   }
 }
@@ -216,4 +218,16 @@ function schedule() {
     }
     music.next += EIGHTH; music.step++;
   }
+}
+
+function setAway(a) {
+  if (a === away) return;
+  away = a;
+  if (away) { updateMusic(); ctx?.suspend().catch(() => {}); }
+  else if (ctx) ctx.resume().then(updateMusic).catch(() => {});
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => setAway(document.hidden));
+  window.addEventListener('pagehide', () => setAway(true));
+  window.addEventListener('pageshow', () => setAway(document.hidden));
 }
